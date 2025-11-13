@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Quản lý quầy thuốc — Demo</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Quản lý quầy thuốc — Demo</div>
+  <nav class="topnav">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="medicines">Thuốc</button>
+    <button data-view="suppliers">Nhà cung cấp</button>
+    <button data-view="customers">Khách hàng</button>
+    <button data-view="sales">Bán hàng</button>
+    <button data-view="reports">Báo cáo</button>
+    <button id="btn-sample">Thêm mẫu</button>
+  </nav>
+  <div class="right">
+    <button id="export-csv">Xuất CSV</button>
+  </div>
+</header>
+
+<main id="app">
+  <section id="dashboard" class="view active">
+    <h2>Bảng điều khiển</h2>
+    <div class="cards">
+      <div class="card"><strong id="total-meds">0</strong><div>Tổng thuốc</div></div>
+      <div class="card"><strong id="low-stock">0</strong><div>Tồn kho thấp</div></div>
+      <div class="card"><strong id="expiring">0</strong><div>Hạn dùng ≤ 30 ngày</div></div>
+      <div class="card"><strong id="revenue">0 VND</strong><div>Doanh thu</div></div>
+    </div>
+    <div id="warnings"></div>
+  </section>
+
+  <section id="medicines" class="view">
+    <h2>Quản lý thuốc</h2>
+    <div class="toolbar">
+      <input id="search-med" placeholder="Tìm thuốc..." />
+      <button id="add-med">Thêm thuốc</button>
+    </div>
+    <table id="med-table">
+      <thead><tr><th>Tên</th><th>Hoạt chất</th><th>Nhà sản xuất</th><th>Giá</th><th>SL</th><th>Hạn dùng</th><th>Hành động</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="suppliers" class="view">
+    <h2>Nhà cung cấp</h2>
+    <button id="add-sup">Thêm nhà cung cấp</button>
+    <ul id="sup-list"></ul>
+  </section>
+
+  <section id="customers" class="view">
+    <h2>Khách hàng</h2>
+    <button id="add-cust">Thêm khách hàng</button>
+    <ul id="cust-list"></ul>
+  </section>
+
+  <section id="sales" class="view">
+    <h2>Bán hàng / Hóa đơn</h2>
+    <div id="sale-area"></div>
+  </section>
+
+  <section id="reports" class="view">
+    <h2>Báo cáo</h2>
+    <button id="export-monthly">Xuất báo cáo tháng (CSV)</button>
+    <pre id="report-output"></pre>
+  </section>
+</main>
+
+<!-- simple modals -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <h3 id="modal-title">Form</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button id="modal-save">Lưu</button>
+      <button id="modal-cancel">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
